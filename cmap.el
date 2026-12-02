@@ -352,6 +352,7 @@
     ("R"	. org-table-kill-row)
     ("h"	. org-table-insert-hline)
     ("X"	. org-table-transpose-table-at-point)
+    ("w" . org-table-toggle-column-width)
     ([(shift right)]	. org-table-move-column-right)
     ([(shift left)]	. org-table-move-column-left)
     ([(shift up)]	. org-table-move-row-up)
