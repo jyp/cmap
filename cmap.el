@@ -141,6 +141,17 @@
              (org-in-regexp org-any-link-re))
     (cons 'cmap-org-link-map (match-string-no-properties 0))))
 
+(defvar cmap-markdown-link-map
+  (cmap-keymap
+    ([find] . markdown-follow-link-at-point))
+  "Keymap for Cmap markdown link actions.")
+
+(defun cmap-markdown-link-target ()
+  "Markdow-mode link target."
+  (when (and (eq major-mode 'markdown-mode)
+             (markdown-link-p))
+    (cons 'cmap-markdown-link-map nil)))
+
 (defvar cmap-org-src-block-map
   (cmap-keymap
     ([find] . org-edit-src-code))
@@ -632,6 +643,7 @@ This is a snippet of latex at point."
     cmap-org-timestamp-target
     cmap-org-table-target
     cmap-org-src-block-target
+    cmap-markdown-link-target
     cmap-outline-heading-target
     cmap-elisp-sexp-target
     cmap-target-identifier
